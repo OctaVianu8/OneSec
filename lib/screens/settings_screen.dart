@@ -91,6 +91,20 @@ class _SettingsScreenState extends State<SettingsScreen> {
     }
   }
 
+  Future<void> _refreshNextNotification() async {
+    final nextNotification = widget.notificationService.getScheduledTime();
+    setState(() => _nextNotification = nextNotification);
+
+    if (mounted) {
+      final message = nextNotification != null
+          ? 'Next notification: ${TimeUtils.formatDateTime(nextNotification)}'
+          : 'No notification scheduled';
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(message), duration: const Duration(seconds: 3)),
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -120,12 +134,19 @@ class _SettingsScreenState extends State<SettingsScreen> {
               value: _notificationsEnabled,
               onChanged: _toggleNotifications,
             ),
-            if (_notificationsEnabled && _nextNotification != null)
-              _buildInfoTile(
-                icon: Icons.schedule,
-                title: 'Next Notification',
-                value: TimeUtils.formatDateTime(_nextNotification!),
-              ),
+            // if (_notificationsEnabled && _nextNotification != null)
+            //   _buildInfoTile(
+            //     icon: Icons.schedule,
+            //     title: 'Next Notification',
+            //     value: TimeUtils.formatDateTime(_nextNotification!),
+            //   ),
+            const Divider(color: Colors.white12),
+            _buildActionTile(
+              icon: Icons.update,
+              title: 'Check Next Notification',
+              subtitle: 'Refresh to see scheduled time',
+              onTap: _refreshNextNotification,
+            ),
             const Divider(color: Colors.white12),
             _buildActionTile(
               icon: Icons.send,
@@ -284,12 +305,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
           fontWeight: FontWeight.w500,
         ),
       ),
-      trailing: Flexible(
+      trailing: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 180),
         child: Text(
           value,
           style: TextStyle(color: Colors.white.withOpacity(0.7), fontSize: 14),
           textAlign: TextAlign.right,
           overflow: TextOverflow.ellipsis,
+          maxLines: 2,
         ),
       ),
     );

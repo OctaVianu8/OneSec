@@ -15,7 +15,7 @@ enum VideoQuality {
 /// Service for camera operations and video recording
 class CameraService {
   static const String _qualityKey = 'video_quality';
-  static const int recordDurationSeconds = 1;
+  static const int recordDurationSeconds = 2;
 
   CameraController? _controller;
   List<CameraDescription>? _cameras;
