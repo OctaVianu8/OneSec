@@ -1,0 +1,10 @@
+# This file configures the analyzer for Dart code analysis.
+include: package:flutter_lints/flutter.yaml
+
+linter:
+  rules:
+    avoid_print: false  # Allow print for debugging
+    
+analyzer:
+  errors:
+    deprecated_member_use: ignore  # Ignore withOpacity deprecation warnings

@@ -1,0 +1,51 @@
+name: onesec_a_day
+description: "A private video journal app - capture 1 second of your day, every day."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.10.1
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+  
+  # Camera for video recording
+  camera: ^0.11.1
+  
+  # Local notifications
+  flutter_local_notifications: ^19.0.0
+  
+  # Background scheduling
+  android_alarm_manager_plus: ^4.0.7
+  
+  # Timezone support for notifications
+  timezone: ^0.10.0
+  
+  # Storage and file management
+  path_provider: ^2.1.4
+  
+  # Permission handling
+  permission_handler: ^11.3.1
+  
+  # Persistent settings
+  shared_preferences: ^2.3.3
+  
+  # Date formatting
+  intl: ^0.20.1
+  
+  # Video playback
+  video_player: ^2.9.3
+  
+  # Video thumbnails
+  video_thumbnail: ^0.5.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
